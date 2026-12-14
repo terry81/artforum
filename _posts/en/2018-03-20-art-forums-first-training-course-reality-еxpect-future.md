@@ -2,6 +2,8 @@
 lang: en
 title: "Art Forum's first training course is a reality! What to еxpect in future!"
 date: "2018-03-20"
+header:
+  teaser: /assets/images/gallery/bGPA9004.webp
 sidebar:
   nav: main
 ---

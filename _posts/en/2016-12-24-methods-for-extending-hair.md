@@ -2,6 +2,8 @@
 lang: en
 title: "Methods for Extending Hair"
 date: "2016-12-24"
+header:
+  teaser: /assets/images/gallery/bGPA9054.webp
 
 sidebar:
   nav: main

@@ -1,0 +1,18 @@
+{% comment %}Latest posts grid for the homepage, rendered in-place by index.html{% endcomment %}
+{% assign entries_layout = page.entries_layout | default: 'list' %}
+<div class="entries-{{ entries_layout }}">
+  {% assign post_count = 0 %}
+  {% assign posts_per_page = include.limit | default: site.paginate | default: 5 %}
+  {% assign current_lang = page.lang | default: site.active_lang %}
+  {% assign shown_titles = "|" %}
+  {% for post in site.posts %}
+    {% assign title_key = post.title | prepend: "|" | append: "|" %}
+    {% if post.lang == current_lang and post_count < posts_per_page %}
+      {% unless shown_titles contains title_key %}
+        {% include archive-single.html type=entries_layout %}
+        {% assign post_count = post_count | plus: 1 %}
+        {% assign shown_titles = shown_titles | append: post.title | append: "|" %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+</div>

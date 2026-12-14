@@ -2,6 +2,8 @@
 lang: en
 title: "The Hair Wigs - Before and Now"
 date: "2017-03-06"
+header:
+  teaser: /assets/images/gallery/bGPA8982.webp
 
 sidebar:
   nav: main

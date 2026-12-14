@@ -13,6 +13,7 @@ gem "jekyll-gist"
 gem "jekyll-feed"
 gem "jekyll-include-cache"
 gem "jekyll-polyglot", "~> 1.8"
+gem "jekyll-redirect-from"
 
 # Required for Jekyll 4.x
 gem "webrick"

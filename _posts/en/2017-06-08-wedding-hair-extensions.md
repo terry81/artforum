@@ -2,6 +2,8 @@
 lang: en
 title: "Wedding with hair extensions"
 date: "2017-06-08"
+header:
+  teaser: /assets/images/gallery/2.webp
 
 sidebar:
   nav: main

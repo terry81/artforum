@@ -15,6 +15,21 @@
             <span class="site-subtitle">{{ site.subtitle }}</span>
           {% endif %}
         </a>
+        {%- if site.active_lang == 'bg' -%}
+          {%- assign masthead_nav = site.data.navigation.main-bg -%}
+        {%- else -%}
+          {%- assign masthead_nav = site.data.navigation.main -%}
+        {%- endif %}
+        <ul class="visible-links">
+          {%- for link in masthead_nav %}
+          <li class="masthead__menu-item">
+            <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          </li>
+          {%- endfor %}
+          <li class="masthead__menu-item masthead__menu-item--lang">
+            {% include language-switcher.html %}
+          </li>
+        </ul>
         {% if site.search == true %}
         <button class="search__toggle" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[site.active_lang].search_label | default: "Toggle search" }}</span>

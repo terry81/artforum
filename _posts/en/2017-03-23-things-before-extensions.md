@@ -2,6 +2,8 @@
 lang: en
 title: "3 Things You should Know Before Getting Extensions"
 date: "2017-03-23"
+header:
+  teaser: /assets/images/gallery/5.webp
 
 sidebar:
   nav: main
