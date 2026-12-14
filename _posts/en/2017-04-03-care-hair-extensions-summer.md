@@ -2,6 +2,8 @@
 lang: en
 title: "How to Care for Hair Extensions in the Summer"
 date: "2017-04-03"
+header:
+  teaser: /assets/images/gallery/1.webp
 
 sidebar:
   nav: main

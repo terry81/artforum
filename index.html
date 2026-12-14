@@ -15,6 +15,9 @@ header:
     - label: "Book an Appointment"
       label_bg: "Резервирай час"
       url: "/about-us/"
+    - label: "View Gallery"
+      label_bg: "Галерия"
+      url: "/gallery/"
 sidebar_en:
   nav: main
 sidebar_bg:
@@ -42,17 +45,20 @@ sidebar_bg:
   </div>
   <div class="home-services__grid">
     <a class="home-service-card" href="{{ '/hair-extensions/' | relative_url }}">
-      <span class="home-service-card__icon" aria-hidden="true">✦</span>
+      <span class="home-service-card__media"><img src="{{ '/assets/images/gallery/1.webp' | relative_url }}" alt="" loading="lazy" decoding="async" width="600" height="450"></span>
+      <span class="home-service-card__icon" aria-hidden="true">01</span>
       <h3>Екстеншъни за коса</h3>
       <p>Естествен обем и дължина с прецизно съчетаване на цвят и текстура.</p>
     </a>
     <a class="home-service-card" href="{{ '/tape-in-extensions/' | relative_url }}">
-      <span class="home-service-card__icon" aria-hidden="true">⌁</span>
+      <span class="home-service-card__media"><img src="{{ '/assets/images/gallery/4.webp' | relative_url }}" alt="" loading="lazy" decoding="async" width="600" height="450"></span>
+      <span class="home-service-card__icon" aria-hidden="true">02</span>
       <h3>Екстеншъни с лепенки</h3>
       <p>Лека и щадяща технология за комфортно ежедневие и бърза промяна.</p>
     </a>
     <a class="home-service-card" href="{{ '/our-products/' | relative_url }}">
-      <span class="home-service-card__icon" aria-hidden="true">◆</span>
+      <span class="home-service-card__media"><img src="{{ '/assets/images/gallery/bGPA8982.webp' | relative_url }}" alt="" loading="lazy" decoding="async" width="600" height="450"></span>
+      <span class="home-service-card__icon" aria-hidden="true">03</span>
       <h3>Професионална грижа</h3>
       <p>Подбрани продукти и съвети за поддръжка на красив резултат у дома.</p>
     </a>
@@ -63,6 +69,7 @@ sidebar_bg:
   <p class="home-section__eyebrow">Съвети от студиото</p>
   <h2 id="home-journal-title-bg">Последни статии за екстеншъни и грижа за косата</h2>
   <p>Научете как да изберете подходящ метод, как да поддържате естествената коса и кои тенденции си заслужават вниманието.</p>
+  {% include home-latest-posts.html limit=6 %}
 </section>
 
 <section class="home-cta" aria-labelledby="home-cta-title-bg">
@@ -72,7 +79,7 @@ sidebar_bg:
   </div>
   <div class="home-cta__actions">
     <a class="btn btn--primary" href="tel:+359885501340">Обади се</a>
-    <a class="btn btn--primary" href="mailto:artforumhair@gmail.com">Изпрати имейл</a>
+    <a class="btn btn--inverse" href="mailto:artforumhair@gmail.com">Изпрати имейл</a>
   </div>
 </section>
 {% else %}
@@ -96,17 +103,20 @@ sidebar_bg:
   </div>
   <div class="home-services__grid">
     <a class="home-service-card" href="{{ '/hair-extensions/' | relative_url }}">
-      <span class="home-service-card__icon" aria-hidden="true">✦</span>
+      <span class="home-service-card__media"><img src="{{ '/assets/images/gallery/1.webp' | relative_url }}" alt="" loading="lazy" decoding="async" width="600" height="450"></span>
+      <span class="home-service-card__icon" aria-hidden="true">01</span>
       <h3>Hair extensions</h3>
       <p>Natural-looking volume and length with precise color and texture matching.</p>
     </a>
     <a class="home-service-card" href="{{ '/tape-in-extensions/' | relative_url }}">
-      <span class="home-service-card__icon" aria-hidden="true">⌁</span>
+      <span class="home-service-card__media"><img src="{{ '/assets/images/gallery/4.webp' | relative_url }}" alt="" loading="lazy" decoding="async" width="600" height="450"></span>
+      <span class="home-service-card__icon" aria-hidden="true">02</span>
       <h3>Tape-in extensions</h3>
       <p>A lightweight, gentle technology for comfortable wear and fast change.</p>
     </a>
     <a class="home-service-card" href="{{ '/our-products/' | relative_url }}">
-      <span class="home-service-card__icon" aria-hidden="true">◆</span>
+      <span class="home-service-card__media"><img src="{{ '/assets/images/gallery/bGPA8982.webp' | relative_url }}" alt="" loading="lazy" decoding="async" width="600" height="450"></span>
+      <span class="home-service-card__icon" aria-hidden="true">03</span>
       <h3>Professional aftercare</h3>
       <p>Care products and maintenance advice to keep your result beautiful at home.</p>
     </a>
@@ -117,6 +127,7 @@ sidebar_bg:
   <p class="home-section__eyebrow">Salon advice</p>
   <h2 id="home-journal-title-en">Latest articles about extensions and hair care</h2>
   <p>Learn how to choose the right method, maintain natural hair, and spot trends worth trying.</p>
+  {% include home-latest-posts.html limit=6 %}
 </section>
 
 <section class="home-cta" aria-labelledby="home-cta-title-en">
@@ -126,7 +137,7 @@ sidebar_bg:
   </div>
   <div class="home-cta__actions">
     <a class="btn btn--primary" href="tel:+359885501340">Call us</a>
-    <a class="btn btn--primary" href="mailto:artforumhair@gmail.com">Email us</a>
+    <a class="btn btn--inverse" href="mailto:artforumhair@gmail.com">Email us</a>
   </div>
 </section>
 {% endif %}

@@ -93,3 +93,6 @@ tmp/
 temp/
 *.tmp
 
+
+# Claude Code local data (browser profile, settings)
+.claude/

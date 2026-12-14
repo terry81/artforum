@@ -2,6 +2,8 @@
 lang: en
 title: "Why Indian Hair is the Best for Extensions?"
 date: "2017-01-29"
+header:
+  teaser: /assets/images/gallery/bGPA9004.webp
 
 sidebar:
   nav: main

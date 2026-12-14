@@ -15,6 +15,8 @@
   --afh-shadow: 0 18px 45px rgba(47, 36, 34, 0.12);
   --afh-shadow-soft: 0 10px 26px rgba(47, 36, 34, 0.08);
   --afh-radius: 1.1rem;
+  /* System serif stack with Cyrillic coverage; no web-font download */
+  --afh-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -311,8 +313,9 @@ select:focus-visible {
 
 .home-service-card {
   position: relative;
-  min-height: 15rem;
-  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1.35rem 2.9rem;
   color: var(--afh-ink);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(247, 236, 230, 0.94)),
@@ -346,21 +349,40 @@ select:focus-visible {
   transform: translateX(0.25rem);
 }
 
+.home-service-card__media {
+  display: block;
+  margin: 0 -1.35rem 1.1rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--afh-blush);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 400ms ease;
+  }
+}
+
+.home-service-card:hover .home-service-card__media img,
+.home-service-card:focus-visible .home-service-card__media img {
+  transform: scale(1.04);
+}
+
 .home-service-card__icon {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 1rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--afh-accent), var(--afh-accent-dark));
-  border-radius: 999px;
-  box-shadow: 0 10px 20px rgba(116, 64, 50, 0.2);
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--afh-accent);
+  font-family: var(--afh-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
 }
 
 .home-service-card h3 {
   margin: 0 0 0.6rem;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   line-height: 1.18;
 }
 
@@ -769,8 +791,6 @@ code {
 
 @supports (content-visibility: auto) {
   .list__item,
-  .grid__item,
-  .home-service-card,
   .page__related {
     content-visibility: auto;
     contain-intrinsic-size: 320px;
@@ -897,3 +917,371 @@ code {
   }
 }
 
+
+
+/* ========================================================================
+   Design refresh: header navigation, full-width layout, display type
+   ======================================================================== */
+
+/* --- Display typography ------------------------------------------------ */
+.page__hero--overlay .page__title,
+.page__title,
+.home-intro h2,
+.home-section__header h2,
+.home-journal-intro h2,
+.home-cta h2,
+.home-service-card h3,
+.home-stat strong,
+.page__content h2,
+.page__content h3 {
+  font-family: var(--afh-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.page__hero--overlay .page__title {
+  max-width: 14ch;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.page__title {
+  color: var(--afh-ink);
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.1;
+}
+
+.home-intro h2,
+.home-section__header h2,
+.home-journal-intro h2,
+.home-cta h2 {
+  line-height: 1.12;
+}
+
+.home-journal-intro h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+}
+
+/* --- Header navigation --------------------------------------------------- */
+.site-subtitle {
+  display: none;
+}
+
+.masthead__inner-wrap {
+  max-width: 1280px;
+  padding-top: 0.6em;
+  padding-bottom: 0.6em;
+}
+
+.greedy-nav .visible-links {
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.greedy-nav .visible-links a,
+.greedy-nav .hidden-links a {
+  color: var(--afh-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.greedy-nav .visible-links a {
+  margin: 0 0.55rem;
+  padding: 0.5rem 0;
+
+  &::before {
+    height: 2px;
+    background: var(--afh-accent);
+    border-radius: 2px;
+  }
+
+  &:hover,
+  &[aria-current="page"] {
+    color: var(--afh-accent-dark);
+  }
+
+  &[aria-current="page"]::before {
+    width: 100%;
+  }
+}
+
+.greedy-nav .hidden-links {
+  min-width: 15rem;
+  padding: 0.4rem;
+  background: var(--afh-cream);
+  border: 1px solid var(--afh-border);
+  border-radius: 0.9rem;
+  box-shadow: var(--afh-shadow);
+
+  a {
+    display: block;
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.6rem;
+
+    &:hover {
+      color: var(--afh-accent-dark);
+      background: var(--afh-blush);
+    }
+  }
+
+  li {
+    border-bottom: 0;
+  }
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}
+
+.greedy-nav__toggle {
+  height: auto;
+  padding: 0.55rem;
+  border-radius: 999px;
+
+  .navicon,
+  .navicon::before,
+  .navicon::after {
+    background: var(--afh-ink);
+  }
+}
+
+/* Language switch as a compact pill in the header */
+.masthead__menu-item--lang .language-switcher {
+  margin: 0 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.greedy-nav .masthead__menu-item--lang .lang-option {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--afh-border);
+
+  &::before {
+    display: none;
+  }
+}
+
+.greedy-nav .hidden-links .masthead__menu-item--lang .language-switcher {
+  margin: 0.3rem 0 0;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--afh-border);
+}
+
+/* --- Layout: use the width the theme reserved for an unused right TOC --- */
+@media (min-width: 64em) {
+  .archive,
+  .page {
+    width: calc(100% - 200px);
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 80em) {
+  .archive,
+  .page {
+    width: calc(100% - 300px);
+  }
+}
+
+#main {
+  max-width: 1280px;
+}
+
+/* Homepage: navigation lives in the header, so drop the sidebar */
+.layout--home .sidebar {
+  display: none;
+}
+
+.layout--home .archive {
+  float: none;
+  width: 100%;
+  margin-top: 0;
+}
+
+/* Below the desktop breakpoint the header menu replaces the sidebar */
+@media (max-width: 63.99em) {
+  .sidebar {
+    display: none;
+  }
+}
+
+/* Sidebar on inner pages: quieter, it's secondary navigation now */
+.sidebar {
+  opacity: 1;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.nav__list .nav__items a {
+  display: block;
+  padding: 0.15rem 0.6rem;
+}
+
+.nav__list .nav__sub-title {
+  margin: 0;
+  padding: 0.45rem 0;
+}
+
+.nav__list > label[for="ac-toc"] {
+  display: none;
+}
+
+/* --- Homepage section rhythm ----------------------------------------- */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.home-intro__stats {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+.home-stat {
+  display: flex;
+  gap: 0.9rem;
+  align-items: baseline;
+
+  span {
+    margin-top: 0;
+  }
+}
+
+.home-stat strong {
+  min-width: 4.2rem;
+}
+
+.home-services,
+.home-journal-intro {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.home-journal-intro {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+
+  > p:not(.home-section__eyebrow) {
+    max-width: 45rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.home-services__grid {
+  gap: 1.25rem;
+}
+
+/* Post grid: 3 columns on desktop so 6 posts form two full rows */
+.layout--home .entries-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.entries-grid .archive__item-title {
+  font-family: var(--afh-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* CTA buttons: one filled, one outline */
+.home-cta .btn--primary {
+  color: var(--afh-ink);
+  background: linear-gradient(135deg, #fff 0%, #f9e2d4 100%);
+}
+
+.home-cta .btn--inverse {
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+
+  &:hover {
+    color: var(--afh-ink);
+    background: #fff;
+  }
+}
+
+/* Hero: second action as a ghost button */
+.page__hero--overlay .btn + .btn {
+  margin-left: 0.6rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+
+  &:hover {
+    color: var(--afh-ink);
+    background: #fff;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .layout--home .entries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .layout--home .entries-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page__hero--overlay .btn {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Post cards: the theme caps teasers at 120px, which showed only the
+   white top strip of each photo */
+.entries-grid .archive__item-teaser {
+  max-height: none;
+  aspect-ratio: 16 / 10;
+
+  img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+.entries-grid .archive__item-title a,
+.list__item .archive__item-title a {
+  position: static;
+  text-decoration: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.entries-grid .archive__item {
+  position: relative;
+}
+
+/* Hamburger: brand colours for hover/close states (theme default is blue) */
+.greedy-nav__toggle:hover .navicon,
+.greedy-nav__toggle:hover .navicon::before,
+.greedy-nav__toggle:hover .navicon::after {
+  background: var(--afh-accent-dark);
+}
+
+.greedy-nav__toggle.close .navicon,
+.greedy-nav__toggle.close:hover .navicon {
+  background: transparent;
+}
+
+/* Hero buttons sit inside the lead paragraph; don't inherit its text-shadow */
+.page__hero--overlay .btn {
+  text-shadow: none;
+}

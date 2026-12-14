@@ -4,23 +4,10 @@ layout: archive
 
 {{ content }}
 
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% assign post_count = 0 %}
-  {% assign posts_per_page = site.paginate | default: 5 %}
-  {% assign current_lang = page.lang | default: site.active_lang %}
-  {% for post in site.posts %}
-    {% if post.lang == current_lang %}
-      {% if post_count < posts_per_page %}
-        {% include archive-single.html type=entries_layout %}
-        {% assign post_count = post_count | plus: 1 %}
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-</div>
-
 {% comment %}
-Note: Pagination disabled for multilingual support.
-Jekyll-paginate doesn't work well with Polyglot.
-Showing first 5 posts per language.
+The latest-posts grid is rendered by index.html via
+{% raw %}{% include home-latest-posts.html %}{% endraw %} so it can sit under
+the "Latest articles" heading instead of after the closing CTA.
+Pagination is disabled for multilingual support (jekyll-paginate doesn't
+work well with Polyglot), so the first N posts per language are shown.
 {% endcomment %}

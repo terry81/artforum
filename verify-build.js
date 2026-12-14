@@ -128,6 +128,7 @@ console.log('\n🌍 Canonical / hreflang');
 {
   let mismatched = 0;
   let checked = 0;
+  let redirects = 0;
   const badAlts = new Set();
 
   for (const file of htmlFiles) {
@@ -137,6 +138,16 @@ console.log('\n🌍 Canonical / hreflang');
     const canon = html.match(/<link rel="canonical" href="([^"]+)"/);
     const lang = html.match(/<html lang="([^"]+)"/);
     if (!canon) { fail(`no canonical in ${rel}`); continue; }
+
+    // jekyll-redirect-from stubs: the canonical is the redirect target by
+    // design, so check that the target exists instead of the language rule.
+    const refresh = html.match(/<meta http-equiv="refresh" content="\d+; url=([^"]+)"/);
+    if (refresh) {
+      redirects++;
+      const target = refresh[1].startsWith(ORIGIN) ? refresh[1].slice(ORIGIN.length) : refresh[1];
+      if (!resolveUrl(target)) fail(`${rel}: redirects to a non-existent URL ${refresh[1]}`);
+      continue;
+    }
     checked++;
 
     // The canonical must match the document's own declared language.
@@ -155,6 +166,7 @@ console.log('\n🌍 Canonical / hreflang');
   }
 
   if (mismatched === 0) pass(`${checked} pages canonicalise to their own language`);
+  if (redirects > 0) pass(`${redirects} redirect stubs checked`);
   if (badAlts.size === 0) pass('all hreflang alternates resolve');
   else [...badAlts].slice(0, 10).forEach((u) => fail(`hreflang points at a non-existent URL: ${u}`));
 }

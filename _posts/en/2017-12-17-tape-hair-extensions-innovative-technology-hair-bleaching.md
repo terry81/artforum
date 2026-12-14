@@ -2,6 +2,8 @@
 lang: en
 title: "Tape-in Hair Extensions and Our Innovative Technology for Hair Bleaching"
 date: "2017-12-17"
+header:
+  teaser: /assets/images/gallery/4.webp
 sidebar:
   nav: main
 ---

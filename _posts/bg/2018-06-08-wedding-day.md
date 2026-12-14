@@ -2,6 +2,8 @@
 lang: bg
 title: "На сватбения ден с екстеншъни"
 date: "2018-06-08"
+header:
+  teaser: /assets/images/gallery/2.webp
 sidebar:
   nav: main
 ---

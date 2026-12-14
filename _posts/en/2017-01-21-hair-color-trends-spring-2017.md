@@ -2,6 +2,8 @@
 lang: en
 title: "Hair Color Trends for Spring 2017"
 date: "2017-01-21"
+header:
+  teaser: /assets/images/gallery/bGPA9202.webp
 
 sidebar:
   nav: main
